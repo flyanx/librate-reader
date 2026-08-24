@@ -1,0 +1,12 @@
+**/node_modules
+data
+.git
+.gitignore
+*.md
+book-reader-prototype.html
+Dockerfile
+docker-compose.yml
+docker-compose.nas.yml
+.dockerignore
+server/test-epub.js
+web/dist

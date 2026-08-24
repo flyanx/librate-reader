@@ -1,0 +1,55 @@
+version: "3.8"
+
+# ========== 绿联 NAS Docker 部署 ==========
+# 使用方法：
+# 1. 把 server/ 文件夹上传到 NAS 的部署目录（如 /vol1/docker/librate/server/）
+# 2. 如果改了前端代码，先在电脑上 npm run build，再把 server/public/ 一起上传
+# 3. 在 NAS Docker 管理器中导入本文件并部署
+# 4. 首次启动约 1-2 分钟（安装依赖），之后重启只需 5 秒
+# 5. 更新代码：覆盖 server/ 文件夹 → Docker 管理器重启容器
+
+volumes:
+  librate-node-modules:
+
+services:
+  bookshop:
+    image: node:18-alpine
+    container_name: librate
+    ports:
+      - "8088:3001"
+    volumes:
+      - ./data:/data
+      - ./server:/app
+      - librate-node-modules:/app/node_modules
+    working_dir: /app
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ ! -f /tmp/.sys-deps ]; then
+          echo "[Librate] Installing system dependencies..."
+          apk add --no-cache python3 make g++ vips-dev calibre unrar
+          touch /tmp/.sys-deps
+        fi
+        if [ ! -f /app/node_modules/.installed ] || [ /app/package.json -nt /app/node_modules/.installed ]; then
+          echo "[Librate] Installing npm packages..."
+          npm install --omit=dev
+          touch /app/node_modules/.installed
+        fi
+        echo "[Librate] Starting server..."
+        exec node index.js
+    environment:
+      - BOOKS_DIR=/data/books
+      - BOOKSHOP_DB_PATH=/data/db/bookshop.db
+      - UPLOAD_DIR=/data/uploads
+      - CACHE_DIR=/data/cache
+      - DOUBAN_API_URL=http://douban-api:80
+      - DOCKER_ENV=1
+      - NODE_ENV=production
+    restart: unless-stopped
+    depends_on:
+      - douban-api
+
+  douban-api:
+    image: ghcr.io/cxfksword/douban-api-rs:latest
+    container_name: douban-api
+    restart: unless-stopped

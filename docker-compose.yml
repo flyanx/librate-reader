@@ -1,0 +1,26 @@
+# 本地/服务器镜像构建部署方案
+# NAS 上使用 docker-compose.nas.yml（源码挂载 + 免 build 方案）
+services:
+  bookshop:
+    build: .
+    container_name: librate
+    ports:
+      - "8088:3001"
+    volumes:
+      # 仅挂载数据卷，源码走镜像内 COPY，避免遮蔽 Dockerfile 构建产物
+      - ./data:/data
+    environment:
+      - BOOKS_DIR=/data/books
+      - BOOKSHOP_DB_PATH=/data/db/bookshop.db
+      - UPLOAD_DIR=/data/uploads
+      - CACHE_DIR=/data/cache
+      - DOUBAN_API_URL=http://douban-api:80
+      - NODE_ENV=production
+    restart: unless-stopped
+    depends_on:
+      - douban-api
+
+  douban-api:
+    image: ghcr.io/cxfksword/douban-api-rs:latest
+    container_name: douban-api
+    restart: unless-stopped
