@@ -1,265 +1,265 @@
 <div align="center">
 
-<img src="docs/logo.svg" width="120" height="120" alt="Librate Reader Logo">
+<img src="docs/logo.svg" width="120" height="120" alt="Librate Reader 图标">
 
 <h1>Librate Reader</h1>
-<p>Self-hosted ebook library &amp; reader — EPUB, PDF, TXT, MOBI &amp; CBZ. Douban metadata scraping, built-in reading, notes &amp; stats.</p>
+<p>自托管电子书图书馆与网页阅读器 —— 支持 EPUB / PDF / TXT / MOBI / CBZ，集成豆瓣元数据刮削、笔记标注与阅读统计。</p>
 
-<img src="docs/librate-cover.svg" width="860" alt="Librate Reader preview — self-hosted ebook library and reader, EPUB PDF TXT MOBI CBZ, Douban scraping, Docker deploy">
+<img src="docs/librate-cover.svg" width="860" alt="Librate Reader 预览 — 自托管电子书图书馆与阅读器，支持 EPUB PDF TXT MOBI CBZ，豆瓣刮削，Docker/NAS 部署">
 <p>
-  <img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square" alt="version">
-  <img src="https://img.shields.io/badge/platform-NAS%20%2F%20Docker-2496ED?style=flat-square&logo=docker" alt="platform">
-  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="license">
-  <img src="https://img.shields.io/badge/Vue-3.0-4FC08D?style=flat-square&logo=vue.js" alt="vue">
-  <img src="https://img.shields.io/badge/Node-Express-000000?style=flat-square&logo=nodedotjs" alt="node">
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite" alt="sqlite">
+  <img src="docs/badges/badge-version.svg" alt="version 1.0.0">
+  <img src="docs/badges/badge-platform.svg" alt="platform NAS Docker">
+  <img src="docs/badges/badge-license.svg" alt="license MIT">
+  <img src="docs/badges/badge-stack.svg" alt="Vue Express SQLite">
 </p>
-<p><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
+<p><a href="README.en.md">English</a> · <a href="README.md">简体中文</a></p>
 <p>
-  <a href="#features"><b>Features</b></a> ·
-  <a href="#installation"><b>Install</b></a> ·
-  <a href="#deployment"><b>Deploy</b></a> ·
-  <a href="#api"><b>API</b></a> ·
-  <a href="#screenshots"><b>Screenshots</b></a>
+  <a href="#功能特性"><b>功能特性</b></a> ·
+  <a href="#安装部署"><b>安装部署</b></a> ·
+  <a href=" #技术架构"><b>技术架构</b></a> ·
+  <a href="#api-概览"><b>API</b></a>
 </p>
 
 </div>
 ---
 
-## Introduction
+## 简介
 
-**Librate Reader** is a self-hosted private ebook library with a built-in web reader. It manages your personal collection, scrapes rich metadata from **Douban**, and renders **EPUB, PDF, TXT, MOBI/AZW3 and CBZ/CBR comics** directly in the browser — with annotations, reading statistics, full-text search and a fully responsive mobile experience.
+**Librate Reader** 是一个自托管的私人电子书图书馆，内置网页阅读器。它统一管理你的个人藏书，自动从**豆瓣**刮削丰富的图书元数据，并在浏览器中直接渲染 **EPUB、PDF、TXT、MOBI/AZW3 和 CBZ/CBR 漫画**——同时提供笔记标注、阅读统计、全文检索和完整的移动端适配体验。
 
-Built with **Vue 3 + Vite + Tailwind CSS** on the frontend and **Node.js + Express + SQLite** on the backend, it ships as a single Docker image (with a NAS-ready, no-build compose file) and runs beautifully on any home server, NAS or VPS.
-
----
-
-## Features
-
-### Library Management
-| Feature | Description |
-|---|---|
-| Multi-Format | EPUB, PDF, TXT, MOBI/AZW3 (auto-converted via Calibre), CBZ/CBR comics |
-| Douban Scraping | Auto-match Douban metadata (title, author, cover, rating, summary); covers served via backend proxy to bypass hotlink protection |
-| Folder Import | Bulk-import by NAS directory structure; categories auto-created from folder names |
-| Virtual Scrolling | `vue-virtual-scroller` renders thousands of books smoothly |
-| Categories & Sorting | Custom categories; sort by title / author / rating / progress / recently read |
-| Batch Management | Batch select, move to category, delete, auto-scrape |
-
-### Reader
-| Feature | Description |
-|---|---|
-| EPUB Reader | Built on epub.js; paginated / scrolled / double-page modes with CFI paragraph-level positioning |
-| PDF Reader | Based on pdf.js with page jumping |
-| TXT Reader | Auto chapter detection, auto encoding detection (UTF-8/GBK/Big5) |
-| Comic Reader | CBZ/CBR unpack & render; horizontal / vertical flip |
-| Reading Settings | Font size, line height, paragraph spacing, theme, font, margin, night mode, auto-night, traditional-CN toggle |
-| Notes & Highlights | Select text to add notes/highlights; edit annotations & export |
-| AI Assistant | DeepSeek-powered book summary & smart Q&A |
-| Reading Progress | CFI paragraph-level save & restore |
-
-### Mobile
-| Feature | Description |
-|---|---|
-| Responsive Layout | 768px breakpoint; desktop ↔ mobile layouts |
-| Touch Gestures | Tap left/right half to turn pages, long-press a cover to open menu, pull-to-refresh |
-| Mobile UI | Hamburger menu, bottom drawer settings, horizontal scrolling tag bar |
-| Safe Area | Supports notch / edge-to-edge displays |
-
-### More
-| Feature | Description |
-|---|---|
-| Bilingual UI | Full English / Chinese i18n |
-| Dark Mode | Global dark theme toggle |
-| Reading Stats | Heatmap, monthly trends, category distribution |
-| Data Backup | Daily auto-backup, keeps 7 days, manual backup & restore |
-| Service Worker | Three-tier caching; offline capable |
-| Full-Text Search | SQLite FTS5 full-text search over book content |
+前端基于 **Vue 3 + Vite + Tailwind CSS**，后端基于 **Node.js + Express + SQLite**，以单个 Docker 镜像交付（并提供免构建的 NAS 部署方案），可在任何家庭服务器、NAS 或 VPS 上流畅运行。
 
 ---
 
-## Tech Stack
+## 功能特性
 
-| Layer | Technology |
+### 书架管理
+| 特性 | 说明 |
 |---|---|
-| Frontend | [Vue 3](https://vuejs.org/) (Composition API), [Vite 6](https://vite.dev/), [Tailwind CSS](https://tailwindcss.com/), [Pinia](https://pinia.vuejs.org/), Vue Router |
-| Reading Engines | [epub.js](https://github.com/futurepress/epub.js/), [pdf.js](https://mozilla.github.io/pdf.js/), OpenCC (traditional-CN) |
-| Backend | [Node.js](https://nodejs.org/), [Express](https://expressjs.com/), SQLite ([better-sqlite3](https://github.com/WiseLibs/better-sqlite3)) |
-| Metadata | [douban-api-rs](https://github.com/cxfksword/douban-api-rs) — Douban book API |
+| 多格式支持 | EPUB、PDF、TXT、MOBI/AZW3（经 Calibre 自动转换）、CBZ/CBR 漫画 |
+| 豆瓣刮削 | 自动匹配豆瓣图书信息（书名、作者、封面、评分、简介）；封面经后端代理绕过防盗链 |
+| 文件夹导入 | 按 NAS 目录结构批量导入，自动根据文件夹名创建分类 |
+| 虚拟滚动 | 基于 `vue-virtual-scroller`，数千本书流畅渲染 |
+| 分类与排序 | 自定义分类；按书名/作者/评分/进度/最近阅读排序 |
+| 批量管理 | 批量选择、移动分类、删除、自动刮削 |
+
+### 阅读器
+| 特性 | 说明 |
+|---|---|
+| EPUB 阅读 | 基于 epub.js；翻页/滚动/双页三种模式，CFI 段落级定位 |
+| PDF 阅读 | 基于 pdf.js，支持页码跳转 |
+| TXT 阅读 | 自动章节检测，自动识别编码（UTF-8/GBK/Big5） |
+| 漫画阅读 | CBZ/CBR 解包渲染；水平/垂直翻页 |
+| 阅读设置 | 字号、行距、段距、主题、字体、页边距、夜间模式、自动夜间、繁简转换 |
+| 笔记与标注 | 选中文字即可添加笔记/高亮，支持批注编辑和导出 |
+| AI 助手 | 基于 DeepSeek 的书籍摘要与智能问答 |
+| 阅读进度 | CFI 段落级保存与恢复 |
+
+### 移动端
+| 特性 | 说明 |
+|---|---|
+| 响应式布局 | 768px 断点，桌面/移动端布局自动切换 |
+| 触摸交互 | 点击左右半屏翻页、长按书封面弹出菜单、下拉刷新书架 |
+| 移动端 UI | 汉堡菜单、底部抽屉设置面板、横向滚动标签栏 |
+| 安全区域 | 支持刘海屏/全面屏 safe-area inset |
+
+### 其他
+| 特性 | 说明 |
+|---|---|
+| 中英双语 | 完整的中/英 i18n |
+| 深色模式 | 全站深色主题切换 |
+| 阅读统计 | 阅读热力图、月度趋势、分类分布 |
+| 数据备份 | 每日自动备份，保留 7 天，支持手动备份/恢复 |
+| Service Worker | 三级缓存策略，离线可用 |
+| 全文搜索 | 基于 SQLite FTS5 的书籍内容全文检索 |
+
+---
+
+## 技术架构
+
+| 层级 | 技术 |
+|---|---|
+| 前端 | [Vue 3](https://vuejs.org/)（Composition API）、[Vite 6](https://vite.dev/)、[Tailwind CSS](https://tailwindcss.com/)、[Pinia](https://pinia.vuejs.org/)、Vue Router |
+| 阅读引擎 | [epub.js](https://github.com/futurepress/epub.js/)、[pdf.js](https://mozilla.github.io/pdf.js/)、OpenCC（繁简转换） |
+| 后端 | [Node.js](https://nodejs.org/)、[Express](https://expressjs.com/)、SQLite（[better-sqlite3](https://github.com/WiseLibs/better-sqlite3)） |
+| 元数据 | [douban-api-rs](https://github.com/cxfksword/douban-api-rs) —— 豆瓣图书 API |
 | AI | DeepSeek API |
-| Deployment | Docker, Docker Compose, Service Worker |
+| 部署 | Docker、Docker Compose、Service Worker |
 
 ---
 
-## Installation
+## 安装部署
 
-### Option 1: Docker Compose (Recommended)
+### 方式一：Docker Compose（推荐）
 
 ```bash
-# 1. Clone the repo
+# 1. 克隆仓库
 git clone https://github.com/flyanx/librate-reader.git
 cd librate-reader
 
-# 2. Start the stack (app + Douban API)
+# 2. 启动整套服务（应用 + 豆瓣 API）
 docker compose up -d
 
-# 3. Open your browser
+# 3. 浏览器访问
 open http://localhost:8088
 ```
 
-> The stack boots its own Douban API container (port 80, internal network only) so metadata scraping works out of the box.
+> 整套服务自带豆瓣 API 容器（仅内部网络，端口 80），开箱即可刮削元数据。
 
-### Option 2: NAS Deployment (Source Mount, No Build)
+### 方式二：NAS 部署（源码挂载，免构建）
 
-Optimized for UGREEN & other NAS devices — no local image build required:
+针对绿联等 NAS 设备优化，无需本地构建镜像：
 
-1. Upload the `server/` folder to your NAS deploy directory
-2. After any frontend change, run `npm run build` locally and upload `server/public/` together
-3. Deploy with `docker-compose.nas.yml`
-4. First boot takes ~1–2 min (installs dependencies); restarts take ~5 s
+1. 将 `server/` 文件夹上传到 NAS 部署目录
+2. 前端有改动时，本地执行 `npm run build`，将 `server/public/` 一并上传
+3. 使用 `docker-compose.nas.yml` 部署
+4. 首次启动约 1–2 分钟（安装依赖），后续重启约 5 秒
 
-### Option 3: Local Development
+### 方式三：本地开发
 
 ```bash
-# Backend
+# 后端
 cd server
 npm install
 npm run dev          # http://localhost:3001
 
-# Frontend (new terminal)
+# 前端（另开终端）
 cd web
 npm install
-npm run dev          # http://localhost:5173 (proxies API to 3001)
+npm run dev          # http://localhost:5173（自动代理 API 到 3001）
 ```
 
 ---
 
-## Configuration
+## 配置说明
 
-### Environment Variables
+### 环境变量
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 |---|---|---|
-| `BOOKS_DIR` | `/data/books` | Root directory of book files |
-| `BOOKSHOP_DB_PATH` | `/data/db/bookshop.db` | SQLite database path |
-| `UPLOAD_DIR` | `/data/uploads` | Upload directory |
-| `CACHE_DIR` | `/data/cache` | Cache directory (covers, converted files) |
-| `DOUBAN_API_URL` | `http://douban-api:80` | Douban API address |
-| `BOOKSHOP_PORT` | `3001` | Backend service port |
-| `DOCKER_ENV` | — | Set to `1` to mark Docker environment |
-| `DEEPSEEK_API_KEY` | — | DeepSeek API key (AI features) |
-| `BAIDU_APPID` | — | Baidu Translate AppID |
-| `BAIDU_KEY` | — | Baidu Translate key |
+| `BOOKS_DIR` | `/data/books` | 书籍文件根目录 |
+| `BOOKSHOP_DB_PATH` | `/data/db/bookshop.db` | SQLite 数据库路径 |
+| `UPLOAD_DIR` | `/data/uploads` | 上传文件目录 |
+| `CACHE_DIR` | `/data/cache` | 缓存目录（封面、转换文件） |
+| `DOUBAN_API_URL` | `http://douban-api:80` | 豆瓣 API 地址 |
+| `BOOKSHOP_PORT` | `3001` | 后端服务端口 |
+| `DOCKER_ENV` | — | 设为 `1` 标识 Docker 环境 |
+| `DEEPSEEK_API_KEY` | — | DeepSeek API Key（AI 功能） |
+| `BAIDU_APPID` | — | 百度翻译 AppID |
+| `BAIDU_KEY` | — | 百度翻译密钥 |
 
-### Book Directory Layout
+### 书籍目录结构
 
 ```
 /data/books/
-├── novels/
-│   ├── The Three-Body Problem.epub
-│   └── One Hundred Years of Solitude.pdf
-├── tech/
-│   └── JavaScript-High-Performance.pdf
-└── philosophy/
-    └── Sophie's World.epub
+├── 小说/
+│   ├── 三体.epub
+│   └── 百年孤独.pdf
+├── 技术/
+│   └── JavaScript高级程序设计.pdf
+└── 哲学/
+    └── 苏菲的世界.epub
 ```
 
-Folder names become categories automatically. WebDAV / NFS / SMB mount points are supported.
+文件夹名自动成为分类名。支持 WebDAV / NFS / SMB 挂载目录。
 
 ---
 
-## Supported Formats
+## 支持的文件格式
 
-| Format | Extension | Notes |
+| 格式 | 扩展名 | 说明 |
 |---|---|---|
-| EPUB | `.epub` | Native support, full reading experience |
-| PDF | `.pdf` | Rendered via pdf.js |
-| TXT | `.txt` | Auto chapter detection, auto encoding |
-| MOBI | `.mobi` | Auto-converted to EPUB |
-| AZW3 | `.azw3` | Auto-converted to EPUB |
-| CBZ | `.cbz` | Comic, image-sequence rendering |
-| CBR | `.cbr` | Comic, requires unrar |
+| EPUB | `.epub` | 原生支持，完整阅读体验 |
+| PDF | `.pdf` | 基于 pdf.js 渲染 |
+| TXT | `.txt` | 自动章节检测，自动识别编码 |
+| MOBI | `.mobi` | 自动转换为 EPUB |
+| AZW3 | `.azw3` | 自动转换为 EPUB |
+| CBZ | `.cbz` | 漫画格式，图片序列渲染 |
+| CBR | `.cbr` | 漫画格式，需 unrar 解包 |
 
 ---
 
-## API Overview
+## API 概览
 
-| Path | Method | Description |
+| 路径 | 方法 | 说明 |
 |---|---|---|
-| `/api/books` | GET | List books |
-| `/api/books/:id` | GET | Book detail |
-| `/api/books/:id/cover` | GET | Book cover |
-| `/api/books/:id/settings` | GET/POST/PUT | Read / save reading settings |
-| `/api/books/scan` | POST | Scan book directory |
-| `/api/books/import-folder` | POST | Import folder |
-| `/api/categories` | GET/POST | Category management |
-| `/api/douban/search` | GET | Search Douban books |
-| `/api/reader/:id/content` | GET | Book content |
-| `/api/ai/chat` | POST | AI chat |
-| `/api/backup` | GET/POST | Backup / restore |
+| `/api/books` | GET | 获取书籍列表 |
+| `/api/books/:id` | GET | 获取书籍详情 |
+| `/api/books/:id/cover` | GET | 获取书籍封面 |
+| `/api/books/:id/settings` | GET/POST/PUT | 读取/保存阅读设置 |
+| `/api/books/scan` | POST | 扫描书籍目录 |
+| `/api/books/import-folder` | POST | 导入文件夹 |
+| `/api/categories` | GET/POST | 分类管理 |
+| `/api/douban/search` | GET | 搜索豆瓣图书 |
+| `/api/reader/:id/content` | GET | 获取书籍内容 |
+| `/api/ai/chat` | POST | AI 对话 |
+| `/api/backup` | GET/POST | 备份/恢复 |
 
 ---
 
-## Project Structure
+## 项目结构
 
 ```
 bookshop/
-├── web/                        # Frontend source (Vue 3)
+├── web/                        # 前端源码（Vue 3）
 │   ├── src/
-│   │   ├── views/              # Pages (BookShelf, Reader, Settings...)
-│   │   ├── components/         # Shared components (NotesPopup, StatsPopup...)
-│   │   ├── composables/        # useDevice, useLocale, useTheme...
-│   │   ├── stores/             # Pinia stores
-│   │   ├── i18n/               # en / zh translations
-│   │   ├── api/                # API client
-│   │   └── utils/              # Utilities
-│   └── vite.config.js          # Builds into ../server/public
-├── server/                     # Backend source (Node.js + Express)
-│   ├── routes/                 # books, categories, douban, ai...
-│   ├── services/               # cover cache, file scan, format parsing...
-│   ├── config.js               # Configuration
-│   ├── db.js                   # SQLite initialization
-│   └── index.js                # Express entry
-├── data/                       # Runtime data (git-ignored)
-│   ├── books/                  # Book files
-│   ├── db/                     # SQLite database
-│   ├── cache/                  # Cover cache
-│   └── uploads/                # Uploaded files
-├── Dockerfile                  # Multi-stage build (frontend compile + backend runtime)
-├── docker-compose.yml          # Standard deployment
-└── docker-compose.nas.yml      # NAS deployment (source mount, no build)
+│   │   ├── views/              # 页面（BookShelf, Reader, Settings 等）
+│   │   ├── components/         # 通用组件（NotesPopup, StatsPopup 等）
+│   │   ├── composables/        # useDevice, useLocale, useTheme 等
+│   │   ├── stores/             # Pinia 状态管理
+│   │   ├── i18n/               # 中/英翻译
+│   │   ├── api/                # API 请求封装
+│   │   └── utils/              # 工具函数
+│   └── vite.config.js          # 构建输出到 ../server/public
+├── server/                     # 后端源码（Node.js + Express）
+│   ├── routes/                 # books, categories, douban, ai 等
+│   ├── services/               # 封面缓存、文件扫描、格式解析等
+│   ├── config.js               # 配置
+│   ├── db.js                   # SQLite 数据库初始化
+│   └── index.js                # Express 入口
+├── data/                       # 运行时数据（不入库）
+│   ├── books/                  # 书籍文件
+│   ├── db/                     # SQLite 数据库
+│   ├── cache/                  # 封面缓存
+│   └── uploads/                # 上传文件
+├── Dockerfile                  # 多阶段构建（前端编译 + 后端运行）
+├── docker-compose.yml          # 标准部署
+└── docker-compose.nas.yml      # NAS 部署（源码挂载，免构建）
 ```
 
 ---
 
-## Development
+## 开发指南
 
 ```bash
-# Build frontend (output goes to ../server/public/)
+# 构建前端（产物输出到 ../server/public/）
 cd web && npm run build
 
-# Run backend in dev mode
+# 运行后端开发模式
 cd server && npm run dev
 ```
 
-### Caching Strategy
-- **Static assets**: cache-first, hash-based
-- **Cover images**: cache-first, 7-day TTL
-- **API responses**: stale-while-revalidate
+### 缓存策略
+- **静态资源**：cache-first，基于文件 hash
+- **封面图片**：cache-first，7 天有效期
+- **API 响应**：stale-while-revalidate
 
 ---
 
-## Screenshots
+## 界面预览
 
-_Real app UI screenshots coming soon._
+真实应用截图：
+
+![书架界面](docs/screenshot-shelf.png)
+![阅读器界面](docs/screenshot-reader.png)
 
 ---
 
-## Dependencies
+## 依赖服务
 
-- **[douban-api-rs](https://github.com/cxfksword/douban-api-rs)** — Douban book API service for metadata scraping
-- **Calibre** (installed in Docker) — MOBI/AZW3 → EPUB conversion
-- **unrar** (installed in Docker) — CBR comic unpacking
+- **[douban-api-rs](https://github.com/cxfksword/douban-api-rs)** —— 豆瓣图书 API 服务，用于元数据刮削
+- **Calibre**（Docker 内自动安装）—— MOBI/AZW3 转 EPUB
+- **unrar**（Docker 内自动安装）—— CBR 漫画解包
 
 ---
 
@@ -269,11 +269,11 @@ _Real app UI screenshots coming soon._
 
 ---
 
-## Acknowledgements
+## 致谢
 
-- [Vue.js](https://vuejs.org/) — The Progressive JavaScript Framework
-- [Vite](https://vite.dev/) — Next-generation frontend build tool
-- [Tailwind CSS](https://tailwindcss.com/) — A utility-first CSS framework
-- [epub.js](https://github.com/futurepress/epub.js/) — Enhanced ePub reader
-- [pdf.js](https://mozilla.github.io/pdf.js/) — PDF rendering in HTML5
-- [Express](https://expressjs.com/) — Fast, unopinionated Node.js web framework
+- [Vue.js](https://vuejs.org/) —— 渐进式 JavaScript 框架
+- [Vite](https://vite.dev/) —— 新一代前端构建工具
+- [Tailwind CSS](https://tailwindcss.com/) —— 实用优先的 CSS 框架
+- [epub.js](https://github.com/futurepress/epub.js/) —— 增强的 EPUB 阅读器
+- [pdf.js](https://mozilla.github.io/pdf.js/) —— HTML5 PDF 渲染
+- [Express](https://expressjs.com/) —— 快速、无主见的 Node.js Web 框架

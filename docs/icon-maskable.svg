@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Librate Reader maskable app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f8f86"/>
+      <stop offset="0.5" stop-color="#123a5c"/>
+      <stop offset="1" stop-color="#0d1b2e"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 全出血背景（无圆角，供系统遮罩裁切） -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Open book（居中，缩小以适应安全区） -->
+  <g transform="translate(256,206) scale(0.78)">
+    <path d="M0 -58C-16 -64 -38 -68 -60 -66V-6C-38 -8 -16 -4 0 2V-58Z" fill="#eaf6f8" stroke="#ffffff" stroke-width="3" opacity="0.45"/>
+    <path d="M0 -58C16 -64 38 -68 60 -66V-6C38 -8 16 -4 0 2V-58Z" fill="#ffffff" stroke="#ffffff" stroke-width="3"/>
+    <line x1="0" y1="-58" x2="0" y2="2" stroke="#ffffff" stroke-width="3"/>
+    <line x1="16" y1="-46" x2="48" y2="-46" stroke="#9adfd0" stroke-width="4" stroke-linecap="round"/>
+    <line x1="14" y1="-34" x2="50" y2="-34" stroke="#9adfd0" stroke-width="4" stroke-linecap="round"/>
+    <line x1="16" y1="-22" x2="46" y2="-22" stroke="#9adfd0" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-18" y1="-46" x2="-6" y2="-46" stroke="#b8c6cc" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <line x1="-20" y1="-34" x2="-8" y2="-34" stroke="#b8c6cc" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <path d="M96 40C92 44 88 56 84 68C82 74 81 80 80 86C78 80 74 70 70 62C66 54 68 48 72 42C76 36 82 34 88 34C94 34 98 36 96 40Z" fill="url(#pen)"/>
+    <line x1="80" y1="86" x2="78" y2="110" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="78" cy="116" r="6" fill="#ffffff"/>
+  </g>
+</svg>
