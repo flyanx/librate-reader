@@ -4,6 +4,8 @@
 
 <h1>Librate Reader</h1>
 <p>自托管电子书图书馆与网页阅读器 —— 支持 EPUB / PDF / TXT / MOBI / CBZ，集成豆瓣元数据刮削、笔记标注与阅读统计。</p>
+
+<img src="docs/librate-cover.svg" width="860" alt="Librate Reader 预览 — 自托管电子书图书馆与阅读器，支持 EPUB PDF TXT MOBI CBZ，豆瓣刮削，Docker/NAS 部署">
 <p>
   <img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/platform-NAS%20%2F%20Docker-2496ED?style=flat-square&logo=docker" alt="platform">

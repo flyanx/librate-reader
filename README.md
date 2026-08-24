@@ -4,6 +4,8 @@
 
 <h1>Librate Reader</h1>
 <p>Self-hosted ebook library &amp; reader — EPUB, PDF, TXT, MOBI &amp; CBZ. Douban metadata scraping, built-in reading, notes &amp; stats.</p>
+
+<img src="docs/librate-cover.svg" width="860" alt="Librate Reader preview — self-hosted ebook library and reader, EPUB PDF TXT MOBI CBZ, Douban scraping, Docker deploy">
 <p>
   <img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/platform-NAS%20%2F%20Docker-2496ED?style=flat-square&logo=docker" alt="platform">
@@ -249,7 +251,7 @@ cd server && npm run dev
 
 ## Screenshots
 
-_Coming soon._
+_Real app UI screenshots coming soon._
 
 ---
 
